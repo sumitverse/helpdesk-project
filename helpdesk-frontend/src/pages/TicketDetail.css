@@ -1,0 +1,207 @@
+/* === Dark Page Background with White Ticket Card === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+.ticket-detail-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #0a0a0a, #111 60%);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  position: relative;
+  color: #e6e6e6;
+}
+
+/* Floating glow orbs */
+.ticket-detail-container::before,
+.ticket-detail-container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.ticket-detail-container::before {
+  width: 300px;
+  height: 300px;
+  background: #0056ff;
+  top: -80px;
+  left: -60px;
+}
+
+.ticket-detail-container::after {
+  width: 400px;
+  height: 400px;
+  background: #7b2ff7;
+  bottom: -100px;
+  right: -80px;
+}
+
+/* Ticket Card — keep it white inside */
+.ticket-detail-card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;  /* White inside card */
+  border-radius: 18px;
+  padding: 30px 35px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.ticket-detail-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Gradient Top Bar */
+.ticket-detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #2563eb, #7b2ff7);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+/* Ticket Header */
+.ticket-detail-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.ticket-detail-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.ticket-detail-header p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Ticket Info Section */
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.ticket-info label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.ticket-info span {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Ticket Description */
+.ticket-description {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #000000;
+  background: #fafafa; /* Light background inside card */
+  border-radius: 12px;
+  padding: 16px;
+  border-left: 4px solid #2563eb;
+}
+
+/* Ticket Status */
+.ticket-status {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.ticket-status.open {
+  background: rgba(37, 117, 252, 0.1);
+  color: #2575fc;
+}
+
+.ticket-status.pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: #fbc02d;
+}
+
+.ticket-status.closed {
+  background: rgba(211, 47, 47, 0.1);
+  color: #d32f2f;
+}
+
+/* Action Buttons */
+.ticket-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.ticket-actions button {
+  flex: 1;
+  margin: 0 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.ticket-actions .resolve-btn {
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+}
+
+.ticket-actions .resolve-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ticket-actions .delete-btn {
+  background: #d32f2f;
+}
+
+.ticket-actions .delete-btn:hover {
+  background: #b71c1c;
+  transform: translateY(-2px);
+}
+
+.ticket-detail-card h2,
+.ticket-detail-card ul,
+.ticket-detail-card li,
+.ticket-detail-card p,
+.ticket-detail-card h3 {
+  color: #000000;
+}
+
+
+.ticket-description li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .ticket-detail-card {
+    margin: 0 15px;
+    padding: 25px 20px;
+  }
+
+  .ticket-detail-header h2 {
+    font-size: 22px;
+  }
+}
